@@ -15,7 +15,7 @@ class AppTextFormField extends StatelessWidget {
         mainAxisSize: .min,
         children: [
           Text(title),
-          TextFormField()
+          TextFormField(),
         ],
       ),
     );

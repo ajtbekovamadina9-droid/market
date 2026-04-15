@@ -23,6 +23,7 @@ class AuthBody extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Color(0xFFFEFEFE),
         leading: CircleAvatar(
+          backgroundColor: Color(0xFFF5F6FA),
           child: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
         ),
       ),
