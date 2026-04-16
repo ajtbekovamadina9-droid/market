@@ -1,6 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:marketplace/feature/auth/presentation/forgot_password_screen.dart';
+import 'package:marketplace/feature/auth/presentation/vertification_screen.dart';
 import 'package:marketplace/feature/auth/widgets/auth_body.dart';
+import 'package:marketplace/feature/auth/widgets/red_text.dart';
 import 'package:marketplace/feature/auth/widgets/remember_me.dart';
 
 import '../widgets/app_text_form_field.dart';
@@ -14,6 +17,9 @@ class SingInScreen extends StatelessWidget {
     return AuthBody(
       title: 'Welcome',
       textButton: 'Login',
+      onPressed: (){
+        Navigator.push(context, MaterialPageRoute(builder: (context)=> VertificationScreen()));
+      },
       body: Column(
         mainAxisAlignment: .center,
         children: [
@@ -21,26 +27,30 @@ class SingInScreen extends StatelessWidget {
           Spacer(),
           AppTextFormField(title: 'Username'),
           AppTextFormField(title: 'Password'),
-          SizedBox(height: 30,),
+          SizedBox(height: 30),
           Padding(
             padding: const EdgeInsets.only(left: 200),
             child: Column(
               children: [
-                Text('Forgot password?',style: TextStyle(fontSize: 15,fontWeight: .w500,color: Colors.red),),
+                RedText(title: 'Forgot password?',
+                  onPressed: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> ForgotPasswordScreen()));
+                },),
               ],
             ),
           ),
-          SizedBox(height: 40,),
+          SizedBox(height: 40),
           RememberMe(),
           Spacer(),
           RichTextButton(
             textOne: '',
-            textTwo: 'By connecting your account confirm that you agree with our',
+            textTwo:
+                'By connecting your account confirm that you agree with our',
             textButton: 'Term and Condition',
+
           ),
         ],
       ),
-
     );
   }
 }

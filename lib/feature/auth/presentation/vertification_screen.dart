@@ -18,17 +18,16 @@ class VertificationScreen extends StatelessWidget {
           mainAxisSize: .min,
           children: [
             ImageBody(),
+            Spacer(),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List.generate(
-                4,
-                    (index) => SizedBox(
-                  width: 50,
-                  child: AppTextFormField2()
-                ),
-              ),
+              children:  [
+                AppTextFormField2(),
+                AppTextFormField2(),
+                AppTextFormField2(),
+                AppTextFormField2()],
             ),
-            SizedBox(height: 260,),
+
+            Spacer(),
             RichTextButton(textOne: '', textButton: '00:20 ',textTwo: 'resend confirmation code.', )
           ],
         )

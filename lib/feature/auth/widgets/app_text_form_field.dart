@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 
 class AppTextFormField extends StatelessWidget {
   final String title;
-  const AppTextFormField({super.key, required this.title});
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+  const AppTextFormField({super.key, required this.title, this.controller, this.validator});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +17,10 @@ class AppTextFormField extends StatelessWidget {
         mainAxisSize: .min,
         children: [
           Text(title),
-          TextFormField(),
+          TextFormField(
+            controller: controller,
+            validator: validator,
+          ),
         ],
       ),
     );

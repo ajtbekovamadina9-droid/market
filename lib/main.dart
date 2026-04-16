@@ -11,13 +11,17 @@ import 'package:marketplace/feature/auth/presentation/sing_up_screen.dart';
 import 'package:marketplace/feature/auth/presentation/splash_screen.dart';
 import 'package:marketplace/feature/auth/presentation/vertification_screen.dart';
 import 'package:marketplace/feature/auth/widgets/remember_me.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() => runApp(
-  DevicePreview(
-    enabled: !kReleaseMode,
-    builder: (context) => MyApp(), // Wrap your app
-  ),
-);
+void main() async {
+
+  runApp(
+    DevicePreview(
+      enabled: !kReleaseMode,
+      builder: (context) => MyApp(), // Wrap your app
+    ),
+  );
+}
 
 class MyApp extends StatelessWidget {
   @override
@@ -28,7 +32,7 @@ class MyApp extends StatelessWidget {
       builder: DevicePreview.appBuilder,
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
-      home: const VertificationScreen()
+      home: const SplashScreen()
     );
   }
 }

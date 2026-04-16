@@ -2,18 +2,17 @@ import 'package:flutter/material.dart';
 
 class AuthBody extends StatelessWidget {
   final String title;
-  final String textButton;
+  final String? textButton;
   final Widget body;
-  final String? bottomText;
-  final String? bottomTextButton;
+  final Function()? onPressed;
 
 
   const AuthBody({
     super.key,
     required this.title,
-    required this.textButton,
+    this.textButton,
     required this.body,
-    this.bottomText, this.bottomTextButton,
+    this.onPressed,
   });
 
   @override
@@ -41,7 +40,7 @@ class AuthBody extends StatelessWidget {
       ),
       bottomNavigationBar: ElevatedButton(
         
-        onPressed: () {},
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           minimumSize: Size(375, 75),
           shape: RoundedRectangleBorder(
@@ -49,7 +48,7 @@ class AuthBody extends StatelessWidget {
           ),
           backgroundColor: Color(0xFF9775FA)
         ),
-        child: Text(textButton,style: TextStyle(color: Colors.white,fontSize: 17,fontWeight: .w500),),
+        child: Text('$textButton',style: TextStyle(color: Colors.white,fontSize: 17,fontWeight: .w500),),
       ),
     );
   }

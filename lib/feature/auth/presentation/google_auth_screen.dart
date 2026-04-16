@@ -1,6 +1,8 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:marketplace/feature/auth/presentation/sing_in_screen.dart';
+import 'package:marketplace/feature/auth/presentation/sing_up_screen.dart';
 import 'package:marketplace/feature/auth/widgets/auth_body.dart';
 
 import '../widgets/app_register_button.dart';
@@ -19,7 +21,9 @@ class _GoogleAuthScreenState extends State<GoogleAuthScreen> {
     return AuthBody(
       title: "Let's get started",
       textButton: 'Create an Account',
-
+      onPressed: (){
+        Navigator.push(context, MaterialPageRoute(builder: (context)=> SingUpScreen() ));
+      },
       body: Column(
         mainAxisAlignment: .center,
 
@@ -34,6 +38,9 @@ class _GoogleAuthScreenState extends State<GoogleAuthScreen> {
             textOne: '',
             textTwo: 'Already have an account?',
             textButton: 'Sign in',
+            onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context) => SingInScreen()));
+            },
           ),
 
         ],

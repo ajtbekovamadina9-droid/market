@@ -18,14 +18,7 @@ class _RememberMeState extends State<RememberMe> {
         Transform.scale(
           scale: 0.8,
           child: Switch(
-            activeColor: Colors.green,
-            hoverColor: Colors.green,
-            splashRadius: 10,
-            value: isRememberMe, onChanged: (value) {
-            setState(() {
-              isRememberMe=value;
-            });
-          },
+            value: isRememberMe, onChanged: (value) {},
           ),
         ),
       ],
