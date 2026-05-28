@@ -15,5 +15,13 @@ class ReviewModel {
     required this.createdAt,
   });
 
-  factory R
+  factory ReviewModel.fromJson(Map<String, dynamic> json) {
+    return ReviewModel(
+        id: json['id'],
+        userName: json['user_name'],
+        image: json['image'],
+        rating: json['rating'],
+        coment: json['coment'],
+        createdAt: DateTime.parse(json['createdAt']));
+  }
 }

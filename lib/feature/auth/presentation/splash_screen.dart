@@ -5,6 +5,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:marketplace/feature/auth/presentation/onboarding.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -19,11 +21,21 @@ class _SplashScreenState extends State<SplashScreen> {
     // TODO: implement initState
     super.initState();
     Timer(Duration(seconds: 3),(){
-      if(mounted){
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Onboarding())
-        );
-      }
+      _redirect();
     });
+  }
+  void _redirect() async{
+    try{
+      final session = await Supabase.instance.client.auth.currentSession;
+      if(!mounted) return;
+      if(session != null){
+        Navigator.pushReplacementNamed(context, '/home');
+      } else
+        Navigator.pushReplacementNamed(context, '/login');
+    }catch (e) {
+      if(!mounted) return;
+      ScaffoldMessenger.of(context,).showSnackBar(SnackBar(content: Text(e.toString())));
+    }
   }
   @override
 

@@ -11,14 +11,17 @@ import 'package:marketplace/feature/auth/presentation/sing_up_screen.dart';
 import 'package:marketplace/feature/auth/presentation/splash_screen.dart';
 import 'package:marketplace/feature/auth/presentation/vertification_screen.dart';
 import 'package:marketplace/feature/auth/widgets/remember_me.dart';
+import 'package:marketplace/feature/main/presentation/home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
-
+  await Supabase.initialize(
+    url: '',
+    anonKey: '');
   runApp(
     DevicePreview(
       enabled: !kReleaseMode,
-      builder: (context) => MyApp(), // Wrap your app
+      builder: (context) => MyApp(),
     ),
   );
 }
@@ -31,8 +34,15 @@ class MyApp extends StatelessWidget {
       locale: DevicePreview.locale(context),
       builder: DevicePreview.appBuilder,
       theme: ThemeData.light(),
-      darkTheme: ThemeData.dark(),
-      home: const SplashScreen()
+      //darkTheme: ThemeData.dark(),
+      //initialRoute: '/home',
+     // routes: {
+       // '/': (context) => SplashScreen(),
+       //'/login': (context) => SingInScreen(),
+       // '/register': (context) => SingUpScreen(),
+        //'/home': (context) => HomeScreen(),
+      //},
+      home: const HomeScreen()
     );
   }
 }

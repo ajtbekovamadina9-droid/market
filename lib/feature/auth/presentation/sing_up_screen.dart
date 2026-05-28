@@ -5,7 +5,8 @@ import 'package:marketplace/feature/auth/presentation/vertification_screen.dart'
 import 'package:marketplace/feature/auth/widgets/app_text_form_field.dart';
 import 'package:marketplace/feature/auth/widgets/auth_body.dart';
 import 'package:marketplace/feature/auth/widgets/remember_me.dart';
-import 'package:marketplace/feature/test.dart';
+import 'package:marketplace/feature/main/presentation/home_screen.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SingUpScreen extends StatefulWidget {
@@ -56,7 +57,6 @@ class _SingUpScreenState extends State<SingUpScreen> {
       title: 'Sign up',
       textButton: 'Sign up',
       onPressed: () {
-        Navigator.push(context, MaterialPageRoute(builder: (context)=> VertificationScreen()));
         signUp();
       },
       body: Form(

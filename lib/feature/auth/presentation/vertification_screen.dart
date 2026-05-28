@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:marketplace/feature/auth/presentation/new_password_screen.dart';
 import 'package:marketplace/feature/auth/widgets/app_text_form_field2.dart';
 import 'package:marketplace/feature/auth/widgets/auth_body.dart';
 import 'package:marketplace/feature/auth/widgets/image_body.dart';
@@ -14,6 +15,9 @@ class VertificationScreen extends StatelessWidget {
     return AuthBody(
         title: 'Verification Code',
         textButton: 'Confirm Code',
+        onPressed: (){
+          Navigator.push(context, MaterialPageRoute(builder: (context)=> NewPasswordScreen()));
+        },
         body: Column(
           mainAxisSize: .min,
           children: [

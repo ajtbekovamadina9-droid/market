@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:marketplace/feature/auth/presentation/new_password_screen.dart';
+import 'package:marketplace/feature/auth/presentation/vertification_screen.dart';
 import 'package:marketplace/feature/auth/widgets/app_text_form_field.dart';
 import 'package:marketplace/feature/auth/widgets/auth_body.dart';
 import 'package:marketplace/feature/auth/widgets/image_body.dart';
@@ -15,7 +16,7 @@ class ForgotPasswordScreen extends StatelessWidget {
       title: 'Forgot Password',
       textButton: 'Confirm Mail',
       onPressed: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context)=> NewPasswordScreen()));
+        Navigator.push(context, MaterialPageRoute(builder: (context)=> VertificationScreen()));
       },
 
       body: Column(
